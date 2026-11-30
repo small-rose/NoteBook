@@ -15,7 +15,7 @@ OOM 是 OutOfMemoryError 的简写。
 
 学习Java的异常模块时有这么一张图：
 
-![Throwable 结构](/images/oom/throwable-structre.jpg)
+![Throwable 结构](https://notes.zhangxiaocai.cn/images/oom/throwable-structre.jpg)
 
 （图是借用网上的）OutOfMemoryError 在Throwable 结构中属于Error类。
 
@@ -25,7 +25,7 @@ OOM 是 OutOfMemoryError 的简写。
 
 先学习GC信息阅读：
 
-![GC 信息解读](/images/oom/gc-details.png)
+![GC 信息解读](https://notes.zhangxiaocai.cn/images/oom/gc-details.png)
 
 主要格式：
 
@@ -45,7 +45,7 @@ OOM 是 OutOfMemoryError 的简写。
 
 > Minor GC 或者只写 GC 一般表示年轻代发生的GC行为。
 
-```txt
+```text
 [GC (Allocation Failure) [PSYoungGen: 2008K->480K(2560K)] 8152K->6876K(9728K), 0.0011329 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
 
 [ gc (分配失败) [ 年轻代: 回收前大小 -> 回收后大小 (年轻代总大小)] 回收前堆大小 -> 回收后堆大小 (整个堆大小),  回收耗时 ] [ 用户耗时  系统耗时  实际耗时 ]
@@ -53,7 +53,7 @@ OOM 是 OutOfMemoryError 的简写。
 
 > Major GC或Full GC： 一般表示老年代发生的GC行为。
 
-```txt
+```text
 [Full GC (Ergonomics) [PSYoungGen: 1545K->1448K(2560K)] [ParOldGen: 6428K->6389K(7168K)] 7973K->7837K(9728K), [Metaspace: 3044K->3044K(1056768K)], 0.0048083 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
 
 [full gc（发生GC的原因） ] [年轻代: 回收前大小 -> 回收后大小 (年轻代总大小)] [老年代: 回收前大小 -> 回收后大小 (老年代总大小)] 回收前堆大小 -> 回收后堆大小 (整个堆大小), [元空间: 回收前大小 -> 回收后大小 (整个元空间大小), 回收耗时] [用户耗时, 系统耗时, 实际耗时]
@@ -230,7 +230,7 @@ public class JavaHeapSpaceDemo {
 
 结果如下：
 
-```txt
+```text
 “C:\Program Files\Java\jdk1.8.0_191\bin\java.exe...”
 com.xiaocai.jvm.oom.JavaHeapSpaceDemo@12bb4df8
 com.xiaocai.jvm.oom.JavaHeapSpaceDemo@4cc77c2e
@@ -246,7 +246,7 @@ Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
 
 创建了7个对象之后，再创建第8个对象的时候发生了这个异常，添加打印GC信息的参数`-XX:+PrintGCDetails`
 
-```txt
+```text
 “C:\Program Files\Java\jdk1.8.0_191\bin\java.exe...”
 com.xiaocai.jvm.oom.JavaHeapSpaceDemo@12bb4df8
 com.xiaocai.jvm.oom.JavaHeapSpaceDemo@4cc77c2e
@@ -341,7 +341,7 @@ public class OverHeadLimitExecededDemo {
 
 打印信息：
 
-```txt
+```text
 [GC (Allocation Failure) [PSYoungGen: 2048K->496K(2560K)] 2048K->756K(9728K), 0.0026657 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
 [GC (Allocation Failure) [PSYoungGen: 2544K->507K(2560K)] 2804K->2520K(9728K), 0.0021895 secs] [Times: user=0.03 sys=0.00, real=0.00 secs] 
 [GC (Allocation Failure) [PSYoungGen: 2555K->496K(2560K)] 4568K->4322K(9728K), 0.0019448 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
@@ -433,7 +433,7 @@ Exception in thread "main" java.lang.OutOfMemoryError: GC overhead limit exceede
 
 错误现象：
 
-```txt
+```text
 java.lang.OutOfMemoryError: Direct buffer memory
 ```
 
@@ -451,7 +451,7 @@ java.lang.OutOfMemoryError: Direct buffer memory
 
 直接内存太大，模拟参数时将直接内存调小：
 
-```txt
+```text
 -Xms10m -Xmx10m -XX:MaxDirectMemorySize=5m  -XX:+PrintGCDetails
 ```
 
@@ -484,7 +484,7 @@ public class DirectBufferMemoryDemo {
 
 结果：
 
-```txt
+```text
 初始化配置最大直接内存：5.0mb
 [GC (Allocation Failure) [PSYoungGen: 2048K->488K(2560K)] 2048K->924K(9728K), 0.0015453 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
 [GC (System.gc()) [PSYoungGen: 1165K->488K(2560K)] 1601K->1184K(9728K), 0.0010303 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
@@ -513,7 +513,7 @@ Heap
 
 高并发请求时，比较容易出现该异常
 
-```txt
+```text
 java.lang.OutOfMemoryError: Unable to create new native thread
 ```
 
@@ -703,7 +703,7 @@ public class MetaSpaceOOMDemo {
 
 执行打印结果
 
-```txt
+```text
 [GC (Allocation Failure) [PSYoungGen: 65024K->2818K(75776K)] 65024K->2826K(249344K), 0.0032235 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
 [GC (Allocation Failure) [PSYoungGen: 67842K->2616K(75776K)] 67850K->2632K(249344K), 0.0035230 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
 [GC (Metadata GC Threshold) [PSYoungGen: 46718K->3112K(75776K)] 46734K->3136K(249344K), 0.0035443 secs] [Times: user=0.03 sys=0.00, real=0.00 secs] 
@@ -773,7 +773,7 @@ Linux 内核里的 Out of Memory (OOM) killer，OOM killer  会杀掉某个进�
 
 故障关键词：
 
-```txt
+```text
 Out of memory: Kill process
 ```
 

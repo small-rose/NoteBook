@@ -63,7 +63,7 @@ java -XX:+PrintCommandLineFlags -version
 
 在Windows运行输出结果
 
-```txt
+```text
 -XX:InitialHeapSize=265759744 -XX:MaxHeapSize=4252155904 -XX:+PrintCommandLineFlags -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:-UseLargePagesIndividualAllocation -XX:+UseParallelGC
 java version "1.8.0_191"
 Java(TM) SE Runtime Environment (build 1.8.0_191-b12)
@@ -97,7 +97,7 @@ jinfo -flag UseParallelGC  12976
 
 打印结果：
 
-```txt
+```text
 -XX:+UseParallelGC
 ```
 
@@ -112,7 +112,7 @@ jinfo -flags  12976
 
 打印结果：
 
-```txt
+```text
 Attaching to process ID 12976, please wait...
 Debugger attached successfully.
 Server compiler detected.
@@ -156,7 +156,7 @@ Command line 表示我们人为调整过的参数。这里暂时没有添加参�
 
 ## 3、GC信息打印
 
-```
+```text
 -XX:+PrintGCDetails
 ```
 
@@ -168,17 +168,17 @@ Command line 表示我们人为调整过的参数。这里暂时没有添加参�
 
 （1）针对springboot内嵌servlet启动容器的：
 
-```
+```bash
 java -server -Xms=1024 -Xmx=1024 -XX:+UseConcMarkSweepGC -jar springboottest.jar
 ```
 
-```
+```bash
 java -server -Xms=1024 -Xmx=1024 -XX:+UseConcMarkSweepGC -jar springboottest.war
 ```
 
 验证参数是否生效：
 
-```
+```bash
 jps -l 
 jinfo -flags 12323
 ```
@@ -206,7 +206,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 **server.xml配置优化**
 
-```XML
+```xml
 <Executor name="tomcatThreadPool" namePrefix="catalina-exec-"
         maxThreads="1000" minSpareThreads="100" prestartminSpareThreads="true"/>
 <Connector  executor="tomcatThreadPool" port="8080" protocol="HTTP/1.1" 
@@ -239,7 +239,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 启用之后，年轻代使用Serial，老年代使用Serial Old的组合。
 
-```txt
+```text
 -XX:+PrintGCDetails -XX:+PrintCommandLineFlags -XX:+UseSerialGC
 ```
 
@@ -249,13 +249,13 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 启用之后，年轻代使用ParNew，老年代使用Serial Old的组合，即年轻代复制算法，老年代标记整理算法。
 
-```
+```bash
 -XX:+PrintGCDetails -XX:+PrintCommandLineFlags -XX:+UseParNewGC
 ```
 
 该并行收集器参数
 
-```
+```bash
 -XX:ParallelGCThreads
 ```
 
@@ -273,7 +273,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 启用之后，年轻代使用Parallel Scavenge，老年代使用Parallel Old的组合。
 
-```txt
+```text
 -XX:+PrintGCDetails -XX:+PrintCommandLineFlags -XX:+UseParallelGC
 ```
 
@@ -283,7 +283,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数一：
 
-```
+```bash
 -XX：MaxGCPauseMillis
 ```
 
@@ -291,7 +291,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数二：
 
-```
+```bash
 -XX：GCTimeRatio
 ```
 
@@ -299,7 +299,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数三：
 
-```
+```bash
 -XX:ParallelGCThreads=N
 ```
 
@@ -313,7 +313,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 启用之后，年轻代使用Parallel ，老年代使用Parallel Old的组合。
 
-```txt
+```text
 -XX:+PrintGCDetails -XX:+PrintCommandLineFlags -XX:+UseParallelOldGC
 ```
 
@@ -327,7 +327,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 启用之后，年轻代使用`UseParNewGC`，老年代使用CMS + Serial Old的组合。
 
-```txt
+```text
 -XX:+PrintGCDetails -XX:+PrintCommandLineFlags -XX:+UseConcMarkSweepGC
 ```
 
@@ -339,7 +339,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 启用之后，面对整堆的G1，Regio布局。只是逻辑上区别年轻代和老年代。整体上使用标记整理算法，局部使用标记复制算法。
 
-```txt
+```bash
 -XX:+PrintGCDetails -XX:+PrintCommandLineFlags -XX:+UseG1GC
 ```
 
@@ -347,7 +347,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数一：
 
-```
+```bash
 -XX:G1HeapRegion=n
 ```
 
@@ -355,7 +355,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数二：
 
-```
+```bash
 -XX:MaxGCPauseMillis=n
 ```
 
@@ -363,7 +363,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数三：
 
-```
+```bash
 -XX:InitiatingHeapOccupancyPercent=n
 ```
 
@@ -371,7 +371,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数四：
 
-```
+```bash
 -XX:ConcGCThreads=n
 ```
 
@@ -379,7 +379,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 参数五：
 
-```
+```bash
 -XX:G1ReservePercent=10
 ```
 
@@ -389,7 +389,7 @@ JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -Xmn5126m -XX:PermSize=384m
 
 一般常用的参数设置：
 
-```
+```bash
 -XX:+UseG1GC -Xmx=32g -XX:MaxGCPauseMillis=200
 ```
 

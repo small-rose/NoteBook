@@ -44,7 +44,7 @@ JVM中，栈分虚拟机栈和本地方法栈，是负责程序运行的地方�
 
 遵循**"先进后出 / 后进先出"**的原则。
 
-![](/images/oom/stack.jpg)
+![](https://notes.zhangxiaocai.cn/images/oom/stack.jpg)
 
 每个方法从调用到执行完毕的过程，就对应着一个栈帧在虚拟机中入栈到出栈的过程。
 
@@ -193,7 +193,7 @@ public class DeadLock implements Runnable {
 
 ## 包括元空间（永久代）。
 
-![](/images/oom/heap.jpg)
+![](https://notes.zhangxiaocai.cn/images/oom/heap.jpg)
 
 在Heap堆内存中，实际总物理内存大小为年轻代+老年代。逻辑上除了年轻代和老年代还包括元空间（永久代）。
 
