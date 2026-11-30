@@ -1,6 +1,6 @@
 ---
 layout: default
-title:  JVM stack
+title:  JVM GC
 parent: JVM
 grand_parent: Java
 nav_order: 12
