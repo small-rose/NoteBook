@@ -2,7 +2,7 @@
 layout: default
 title: Java Stream 
 parent: Java
-nav_order: 91
+nav_order: 92
 ---
 
 Here are java 8 stream experience .

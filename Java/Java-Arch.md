@@ -3,7 +3,7 @@ layout: default
 title: Java Arch
 parent: Java
 has_children: false
-nav_order: 1
+nav_order: 90
 ---
 
  Here are commonly used Java examples .
