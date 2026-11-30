@@ -278,7 +278,7 @@ Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
 
 最后的一次普通GC和`Ful GC ` 如下
 
-```java
+```text
 [GC (Allocation Failure) --[PSYoungGen: 1448K->1448K(2560K)] 7837K->7853K(9728K), 0.0006351 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
 [Full GC (Allocation Failure) [PSYoungGen: 1448K->1434K(2560K)] [ParOldGen: 6405K->6388K(7168K)] 7853K->7822K(9728K), [Metaspace: 3044K->3044K(1056768K)], 0.0050081 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
 ```
@@ -303,7 +303,7 @@ GC 回收时间过长会抛出此异常。过长的定义是，**超过98%的时
 
 模拟参数：
 
-```java
+```bash
 -Xms10m -Xmx10m 
 ```
 
@@ -425,7 +425,7 @@ Exception in thread "main" java.lang.OutOfMemoryError: GC overhead limit exceede
 
 直接内存，java8的元空间就是和永久代类似，都是JVM规范中方法区的实现。只是方法区在堆中，**而元空间不在JVM中，而是使用的本地内存**。因此元空间的大小理论上是受本地内存限制。
 
-```
+```bash
 -XX:MetaspaceSize=1024m -xx:+PrintFlagsFinal
 ```
 
@@ -451,7 +451,7 @@ java.lang.OutOfMemoryError: Direct buffer memory
 
 直接内存太大，模拟参数时将直接内存调小：
 
-```text
+```bash
 -Xms10m -Xmx10m -XX:MaxDirectMemorySize=5m  -XX:+PrintGCDetails
 ```
 
