@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Jvm Params
+title: Kafka Install
 parent: DevNotes
 nav_order: 9
 ---
@@ -81,7 +81,7 @@ transaction.state.log.min.isr=1
 
 ### 步骤 2：创建数据目录并格式化
 
-```cmd
+```bat
 mkdir D:\apps\kafka\data
 cd /d D:\apps\kafka\bin\windows
 kafka-storage.bat random-uuid
@@ -93,7 +93,7 @@ kafka-storage.bat format -t abcd1234 -c  D:\apps\kafka\config\kraft\server.prope
 
 窗口 1（启用窗口）：
 
-```cmd
+```bat
 cd /d D:\apps\kafka\bin\windows
 kafka-server-start.bat D:\apps\kafka\config\kraft\server.properties
 ```
@@ -104,7 +104,7 @@ kafka-server-start.bat D:\apps\kafka\config\kraft\server.properties
 
 窗口 2（生产者）：
 
-```cmd
+```bat
 cd /d D:\apps\kafka\bin\windows
 kafka-console-producer.bat --topic win-test --bootstrap-server 127.0.0.1:9092
 ```
@@ -112,7 +112,7 @@ kafka-console-producer.bat --topic win-test --bootstrap-server 127.0.0.1:9092
 
 窗口 3（消费者）：
 
-```cmd
+```bat
 cd /d D:\apps\kafka\bin\windows
 kafka-console-consumer.bat --topic win-test --from-beginning --bootstrap-server 127.0.0.1:9092
 ```
@@ -156,7 +156,7 @@ akhq:
 
 #### A4. 启动
 
-```cmd
+```bat
 cd /d D:\akhq
 java -Dmicronaut.config.files=D:\akhq\application.yml -jar akhq.jar
 ```
@@ -205,7 +205,7 @@ akhq:
 >因为 AKHQ 运行在 Docker 容器里，容器内的 localhost 指的是容器自己，不是你的 Windows 宿主机。Docker Desktop 提供了一个特殊 DNS 名称 host.docker.internal 指向宿主机，所以容器可以通过它连接到 Windows 上运行的 Kafka。
 
 启动容器：
-```cmd
+```bat
 docker run -d --name akhq -p 8080:8080 -v D:\apps\akhq\application.yml:/app/application.yml tchiotludo/akhq
 ```
 
@@ -229,14 +229,14 @@ advertised.listeners=PLAINTEXT://192.168.1.100:9092   # ← 改成 Windows 本�
 ```
 查 Windows 局域网 IP：
 
-```cmd
+```bat
 ipconfig
 ```
 找"无线局域网适配器 WLAN"或"以太网适配器"下的 IPv4 地址，比如 `192.168.1.100`。
 
 重启 Kafka：
 
-```cmd
+```bat
 cd /d D:\apps\kafka\bin\windows
 kafka-server-stop.bat
 kafka-server-start.bat D:\apps\kafka\config\kraft\server.properties
@@ -246,7 +246,7 @@ kafka-server-start.bat D:\apps\kafka\config\kraft\server.properties
 
 入站规则放行 9092（不然 Linux 那边连过来会被拦）：
 
-```cmd
+```bat
 # 管理员 PowerShell
 New-NetFirewallRule -DisplayName "Kafka 9092" -Direction Inbound -LocalPort 9092 -Protocol TCP -Action Allow
 ```
@@ -336,7 +336,7 @@ services:
 
 编辑 /opt/kafka/config/kraft/server.properties，把内容替换成下面的（只改必要的行，其他保持默认即可）
 
-```
+```properties
 # ① 角色：这台机器既是 broker（存数据）又是 controller（管元数据）
 process.roles=broker,controller
 
