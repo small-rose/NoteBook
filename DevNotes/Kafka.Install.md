@@ -121,7 +121,7 @@ kafka-console-consumer.bat --topic win-test --from-beginning --bootstrap-server 
 
 ### 步骤 5：AKHQ 可视化
 
-#### 方案A：独立jar
+### 方案A：独立jar
 
 Windows 本机不用 Docker，直接跑 AKHQ 的 JAR
 
@@ -187,7 +187,7 @@ start "AKHQ" /MIN java -Dmicronaut.config.files=D:\akhq\application.yml -jar D:\
 |端口 8080 被占	|其他服务占了 |加 -Dmicronaut.server.port=8081 换端口|
 
 
-#### 方案B：docker desktop
+### 方案B：docker desktop
 
 > 需要在 Windows 环境安装 docker desktop for windows
 
@@ -213,7 +213,7 @@ docker run -d --name akhq -p 8080:8080 -v D:\apps\akhq\application.yml:/app/appl
 
 
 
-#### 方案C：docker 
+### 方案C：docker 
 
 > Windows 本机 Kafka(9092)  ←── 局域网 ──→  Linux 服务器 Docker 跑 AKHQ(8080)
 
