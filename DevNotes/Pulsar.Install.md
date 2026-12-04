@@ -55,7 +55,7 @@ public       /  default             /  my-topic
 目标：实现一台机器上运行一个 Kafka broker，既当 broker 又当 controller（KRaft 模式）。不需要 ZooKeeper。
 
 
-1.1 前置条件
+### 1.1 前置条件
 
 ```bash
 java -version    # 必须 JDK 21（Pulsar 4.0+）
@@ -68,7 +68,7 @@ sudo yum install java-21-openjdk-devel -y
 
 standalone 默认 JVM 堆 2G，可在 conf/pulsar_env.sh 的 PULSAR_MEM 调小。
 
-1.2 下载解压
+### 1.2 下载解压
 
 ```
 cd /opt
@@ -87,7 +87,7 @@ cd /opt/pulsar
 - data/ :（启动后生成）ZooKeeper + BookKeeper 数据
 - logs/（启动后生成）服务端日志
 
-1.3 启动 standalone
+### 1.3 启动 standalone
 
 前台启动（看得见日志，调试用）：
 
@@ -112,7 +112,7 @@ INFO  org.apache.pulsar.broker.PulsarService - messaging service is ready,
 
 >  standalone 内部发生了什么：ZooKeeper（元数据）+ BookKeeper（消息存储）+ Broker（服务层）三个组件全在同一个 JVM 里跑，对外只暴露 6650 和 8080。所以你不需要单独起 ZK 或 Bookie。
 
-1.4 可用性验证（四步，缺一不可）
+### 1.4 可用性验证（四步，缺一不可）
 
 第 1 步：健康检查
 
@@ -162,7 +162,7 @@ bin/pulsar-admin topics stats persistent://public/default/my-topic
 # 关注 msgRateIn / msgRateOut / backlogSize / subscriptions
 ```
 
-1.5 Pulsar Manager 可视化
+### 1.5 Pulsar Manager 可视化
 
 Pulsar Manager 是独立进程，用 Docker 起最省事:
 
@@ -201,7 +201,7 @@ curl -H "X-XSRF-TOKEN: $CSRF_TOKEN" \
 
 生产环境高可用。
 
-3.1 架构差异
+### 3.1 架构差异
 
 Pulsar 集群是三层分离的，跟 Kafka 的“broker 合体 controller”完全不同：
 
@@ -229,7 +229,7 @@ node3/zk3: 192.168.1.13
 三台都先按第一节 1.1~1.2 装好 JDK 21 + 解压 Pulsar 到 /opt/pulsar。
 
 
-3.2 配置 ZooKeeper（三台）
+### 3.2 配置 ZooKeeper（三台）
 
 每台创建 data 目录并写 myid：
 
@@ -265,7 +265,7 @@ bin/pulsar-daemon start zookeeper
 echo ruok | nc 192.168.1.11 2181    # 应回 imok
 ```
 
-3.3 初始化集群元数据（只在 node1 执行一次）
+### 3.3 初始化集群元数据（只在 node1 执行一次）
 
 ```bash
 cd /opt/pulsar
@@ -282,7 +282,7 @@ bin/pulsar initialize-cluster-metadata \
 >--cluster 的名字后面 broker.conf 里必须一字不差地写上，否则 broker 起不来。
 
 
-3.4 配置并启动 BookKeeper（三台）
+### 3.4 配置并启动 BookKeeper（三台）
 
 每台创建数据目录（journal 和 ledger 强烈建议分盘，生产用 NVMe + SSD）：
 
@@ -325,7 +325,7 @@ bin/pulsar-daemon start bookie
 bin/bookkeeper shell bookiesanity    # 输出 "Bookie sanity test succeeded"
 ```
 
-3.5 配置并启动 Broker（三台）
+### 3.5 配置并启动 Broker（三台）
 
 编辑 `conf/broker.conf`，三台只有 `advertisedAddress` 不同：
 
@@ -373,7 +373,7 @@ bin/pulsar-admin brokers list pulsar-cluster
 bin/pulsar-admin brokers healthcheck
 ```
 
-3.6 集群可用性验证
+### 3.6 集群可用性验证
 
 在任意一台执行：
 
@@ -406,7 +406,7 @@ bin/pulsar-client produce persistent://app-tenant/prod/events \
 
 终端 A 收到 5 条 cross-node-hello = 跨 broker 路由正常。
 
-3.7 故障演练
+### 3.7 故障演练
 
 >>必做，验证高可用
 
@@ -422,7 +422,7 @@ ssh node2 'cd /opt/pulsar && bin/pulsar-daemon start broker'
 bin/pulsar-admin brokers list pulsar-cluster   # 三台都回来
 ```
 
-3.8 Pulsar Manager 连集群
+### 3.8 Pulsar Manager 连集群
 
 在任意能 ping 通三台机器的地方（比如 node1 或你的办公机）跑 Manager：
 
@@ -445,7 +445,7 @@ Pulsar 官方不支持 Windows 原生运行。
 
 ### 方案 A（强烈推荐）：WSL2 里跑 Linux 版 standalone
 
-A1. 装 WSL2
+### A1. 装 WSL2
 
 管理员 PowerShell：
 ```bat
@@ -453,7 +453,7 @@ wsl --install -d Ubuntu-22.04
 ```
 装完重启，打开 Ubuntu 终端，确认 wsl -l -v 显示 VERSION 2。
 
-A2. WSL2 里按「第一节 Linux 单机」全套走一遍
+### A2. WSL2 里按「第一节 Linux 单机」全套走一遍
 
 ```bat
 # 在 WSL Ubuntu 里
@@ -465,7 +465,7 @@ cd apache-pulsar-4.2.5
 bin/pulsar standalone
 ```
 
-A3. Windows 侧访问
+### A3. Windows 侧访问
 
 WSL2 的 localhost 和 Windows 的 localhost 是互通的（WSL2 的 localhostForwarding 默认开），所以：
 
@@ -473,7 +473,7 @@ WSL2 的 localhost 和 Windows 的 localhost 是互通的（WSL2 的 localhostFo
 
 - 浏览器直接开 http://localhost:8080 看 Pulsar 自带的管理台 ✅
 
-A4. Pulsar Manager
+### A4. Pulsar Manager
 
 Windows 侧用 Docker Desktop 起 Manager：
 ```bat
@@ -486,7 +486,7 @@ http://host.docker.internal:8080
 ```
 （host.docker.internal 是 Docker Desktop 提供的宿主机别名，会转发到 Windows 宿主，再由 WSL2 转发到 WSL 里的 Pulsar）。
 
-A5. IDE 联调
+### A5. IDE 联调
 
 IntelliJ IDEA / VS Code 都支持直接连 WSL2 里的项目目录开发。Java 客户端依赖：
 ```xml
@@ -503,13 +503,13 @@ IntelliJ IDEA / VS Code 都支持直接连 WSL2 里的项目目录开发。Java 
 
 >不想装 WSL 发行版时用
 
-B1. 前置
+### B1. 前置
 
 - Docker Desktop 装好，Settings → General → 勾选 "Use the WSL 2 based engine"
 
 - 确认是 Linux 容器模式（右下角鲸鱼图标切到 Linux containers）
 
-B2. 一行起 standalone
+### B2. 一行起 standalone
 
 PowerShell：
 
@@ -529,7 +529,7 @@ CMD 版把  `` 换成 ^`。
 - --mount source=pulsardata：Docker 具名卷，容器重启数据不丢
 - 容器内部以 UID 10000​ 运行，如果用 -v 挂宿主机目录，要保证目录对 UID 10000 或 GID 0 可写
 
-B3. 进容器验证
+### B3. 进容器验证
 
 ```bash
 docker exec -it pulsar-standalone bash
@@ -539,7 +539,7 @@ bin/pulsar-client produce persistent://public/default/win-test --messages 'hello
 bin/pulsar-client consume persistent://public/default/win-test -s win-sub -p Earliest -n 1
 ```
 
-B4. Windows 侧客户端连
+### B4. Windows 侧客户端连
 ```java
 PulsarClient client = PulsarClient.builder()
     .serviceUrl("pulsar://localhost:6650")
@@ -547,7 +547,7 @@ PulsarClient client = PulsarClient.builder()
 ```
 端口已映射到宿主，localhost:6650 直接通。
 
-B5. Pulsar Manager（同方案 A4）
+### B5. Pulsar Manager（同方案 A4）
 
 ```bash
 docker run -it -d -p 9527:9527 -p 7750:7750 --name pulsar-manager apachepulsar/pulsar-manager:v0.2.0
@@ -565,7 +565,7 @@ Service URL 填 http://host.docker.internal:8080。
 
 ## 五、应用案例
 
-5.1 核心组件
+### 5.1 核心组件
 
 Spring Pulsar 的自动配置给你准备好了四个核心 Bean，只需要注入使用即可。
 
@@ -581,7 +581,7 @@ Spring Pulsar 的自动配置给你准备好了四个核心 Bean，只需要注�
 
 > 默认值就是 pulsar://localhost:6650 和 http://localhost:8080 ，本机 standalone 甚至可以不配。
 
-5.2 工程依赖
+### 5.2 工程依赖
 
 - Pulsar 4.x 服务端要 JDK 21，但客户端 Spring Boot 应用 JDK 17 就够
 - 工程 Spring Boot 3.x + Java 17+
@@ -617,7 +617,7 @@ pom.xml
 
 基础收发链路已经跑通，接下来可以选一个更贴近生产的方向继续：
 
-5.3 application.yml 配置
+### 5.3 application.yml 配置
 
 ```yaml
 spring:
@@ -644,7 +644,7 @@ spring:
 
 > 💡 因为配了 defaults.topic.tenant=public / namespace=default，代码里写 "spring-demo" 就等于 persistent://public/default/spring-demo ，省得每处都敲全名。
 
-5.4 消息模型（DTO）
+### 5.4 消息模型（DTO）
 
 ```java
 package com.example.pulsar.demo.dto;
@@ -667,7 +667,7 @@ public class OrderEvent {
 非原始类型（POJO）Spring Pulsar 会自动推断成 Schema.JSON​ ，不用手动注册。
 
 
-5.5 生产者：用 PulsarTemplate
+### 5.5 生产者：用 PulsarTemplate
 
 ```java
 package com.example.pulsar.demo.producer;
@@ -744,7 +744,7 @@ public class OrderController {
 }
 ```
 
-5.6 消费者：@PulsarListener
+### 5.6 消费者：@PulsarListener
 
 ```java
 package com.example.pulsar.demo.consumer;
@@ -784,7 +784,7 @@ public class OrderConsumer {
 |Shared	|多消费者轮询分摊，不保序​	|吞吐优先、开发默认|
 |Key_Shared	|相同 key 固定到同一消费者，key 内保序 |按用户/订单分区保序|
 
-5.7 端到端验证（四步）
+### 5.7 端到端验证（四步）
 
 步骤 1：确认 Pulsar 活着
 ```bash
@@ -836,7 +836,7 @@ curl -X POST "http://localhost:8081/api/orders/send?orderId=O-1001&userId=U-88&a
 - Stats​ 页 msgRateIn / msgRateOut 各 ≥ 1
 - 点 Messages​ 能看到刚发的 JSON 报文
 
-5.8 进阶：几种常用写法备查
+### 5.8 进阶：几种常用写法备查
 
 5.8.1 发带 key 的消息（配合 Key_Shared 保序）
 
@@ -902,7 +902,7 @@ spring:
 
 配完之后 template.send(TOPIC, event) 不用再带 Schema 参数 。
 
-5.9 常见踩坑
+### 5.9 常见踩坑
 
 （1）启动报 Failed to create PulsarClient / 连不上
 
