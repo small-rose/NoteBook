@@ -14,7 +14,7 @@ Here are the Pulsar practices on SpringBoot3 .
 ## Table of contents
 {: .no_toc .text-delta }
 
-# Spring Boot 3.5 +  实战指南
+# Spring Boot 3.5 + Pulsar 实战指南
 
 > 基于 Spring Boot 3.5.16 + Spring Pulsar（spring-boot-starter-pulsar）的 Pulsar 消息模式实战示例。
 
