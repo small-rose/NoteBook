@@ -14,7 +14,7 @@ Here are the Kafka practices on SpringBoot3 .
 ## Table of contents
 {: .no_toc .text-delta }
 
-# Spring Boot 3.5 +  实战指南
+# Spring Boot 3.5 + Kafka 实战指南
 
 > 基于 Spring Boot 3.5.16 + Spring Kafka（spring-boot-starter-Kafka）的 Kafka 消息模式实战示例。
 
